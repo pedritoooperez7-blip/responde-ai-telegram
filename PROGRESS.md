@@ -2,10 +2,8 @@
 
 **Objetivo:** Auditar, asegurar, estabilizar y preparar el proyecto existente para producción real, sin cambiar concepto, lógica de negocio, comandos, flujos ni experiencia de usuario.
 
-**Rama actual:** `fix/tests-18-failures`  
-**Base:** `main` @ `4fabcdfdbdd659704e58cafa15f61d9e9ec5ffb7`  
-**PR:** #77 → `main`  
-**Fecha inicio:** 2026-11-12  
+**Rama actual:** `main`  
+**Última actualización:** 2026-12-14  
 
 ## Estado general
 
@@ -31,6 +29,7 @@
    - **Pagos**: helpers no configuraban `payment_phone` antes de crear operaciones. La validación de negocio se mantiene; se corrigieron fixtures.
    - **AI event logging / timing**: conteo de conexiones desfasado por `_reject_if_banned` en `current_user`. Tests alineados (telemetry = 4ª conexión, best-effort).
    - **expected_values**: el código no inventa precios cuando faltan campos; el test se alineó a `(0.0, "CUP")` (más seguro para verificación bancaria).
+4. **Fotos en el formulario de crear perfil (2026-12-14)**: cada paso del asistente muestra una imagen (`dating-art/`). Commits `6fe4698` y `2028f16`.
 
 ## Pruebas ejecutadas (este entorno)
 
