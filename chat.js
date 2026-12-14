@@ -187,11 +187,15 @@
   // ── modal / sheet (reutiliza estilos de dating.js) ────────────────────────
   function sheet(...kids) {
     const close = () => m.remove();
-    const m = el('div', { class: 'modal dating-modal' },
+    // Mismo sitio que el menú de 3 puntos: body + bottom sheet.
+    // #datingScreen tiene una animación con transform, así que en el WebView
+    // de Telegram un position:fixed interno no cubre la pantalla: el panel
+    // (perfil, reporte, límite) se calculaba arriba y quedaba bajo «Cerrar».
+    const m = el('div', { class: 'modal dating-modal ch-menu-modal' },
       el('div', { class: 'crop-backdrop', onclick: close }),
-      el('div', { class: 'result-sheet' }, ...kids));
+      el('div', { class: 'result-sheet ch-menu-sheet' }, ...kids));
     m.close = close;
-    document.getElementById('datingScreen')?.append(m);
+    document.body.append(m);
     return m;
   }
 
