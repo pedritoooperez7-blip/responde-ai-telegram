@@ -1228,6 +1228,17 @@ def chat_js(): return FileResponse(os.path.join(ROOT,"chat.js"),media_type="appl
 def css(): return FileResponse(os.path.join(ROOT,"style.css"),media_type="text/css")
 @app.get("/liggacuba-logo.jpg")
 def logo(): return FileResponse(os.path.join(ROOT,"liggacuba-logo.jpg"),media_type="image/jpeg")
+
+_DATING_ART = {"deck.jpg", "dress.jpg", "couch.jpg"}
+
+@app.get("/dating-art/{name}")
+def dating_art(name: str):
+    if name not in _DATING_ART:
+        raise HTTPException(404, "Not Found")
+    path = os.path.join(ROOT, "dating-art", name)
+    if not os.path.isfile(path):
+        raise HTTPException(404, "Not Found")
+    return FileResponse(path, media_type="image/jpeg")
 @app.get("/privacy.html")
 def privacy(): return FileResponse(os.path.join(ROOT,"privacy.html"),media_type="text/html")
 @app.get("/image-guide.html")

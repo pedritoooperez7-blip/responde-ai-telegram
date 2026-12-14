@@ -350,6 +350,9 @@
 
     { id: 'looking', stage: 1, kind: 'single', field: 'looking_for', required: true, title: { es: '¿A quién te interesa conocer?', en: 'Who do you want to meet?' },
       opts: [op('hombres', 'fa-mars', 'Hombres', 'Men'), op('mujeres', 'fa-venus', 'Mujeres', 'Women'), op('todos', 'fa-users', 'Todos', 'Everyone')] },
+    { id: 'promise', stage: 1, kind: 'poster', womenArt: true, art: 'deck',
+      title: { es: 'Te ayudaremos a encontrarla.', en: "We'll help you find her." },
+      sub: { es: 'Con tu perfil, los matches y las selecciones diarias, tendrás lo necesario para conocer a la mujer adecuada.', en: 'With your profile, matches and daily picks, you will have what you need to meet the right woman.' } },
     { id: 'ages', stage: 1, kind: 'ages' },
     { id: 'attention', stage: 1, kind: 'multi', pref: 'attention', title: { es: '¿Qué es lo primero que te llama la atención?', en: 'What do you notice first?' },
       opts: [op('eyes', 'fa-eye', 'Ojos', 'Eyes'), op('hair', 'fa-scissors', 'Pelo', 'Hair'), op('smile', 'fa-face-smile', 'Sonrisa', 'Smile'),
@@ -357,9 +360,13 @@
     { id: 'distance', stage: 1, kind: 'single', pref: 'distance', title: { es: '¿A qué distancia debería vivir esa persona?', en: 'How far away should they live?' },
       opts: [op('neighborhood', 'fa-location-dot', 'En mi barrio', 'In my neighborhood'), op('city', 'fa-city', 'En mi ciudad', 'In my city'),
         op('province', 'fa-map', 'En mi provincia', 'In my province'), op('any', 'fa-earth-americas', 'La distancia no importa', 'Distance does not matter')] },
-    { id: 'first_move', stage: 1, kind: 'single', pref: 'first_move', title: { es: '¿Quién debería dar el primer paso?', en: 'Who should make the first move?' },
+    { id: 'first_move', stage: 1, kind: 'single', pref: 'first_move', art: 'dress', artSide: true, title: { es: '¿Quién debería dar el primer paso?', en: 'Who should make the first move?' },
       opts: [op('me', 'fa-hand-point-up', 'Yo', 'Me'), op('them', 'fa-hand-holding-heart', 'La otra persona', 'The other person'), op('either', 'fa-shuffle', 'Me da igual', 'Either one')] },
 
+    { id: 'home_vibe', stage: 2, kind: 'single', pref: 'home_vibe', womenArt: true, art: 'couch', layout: 'grid',
+      title: { es: '¿Qué ambiente te gustaría tener en casa con ella?', en: 'What kind of home atmosphere would you like with her?' },
+      opts: [op('warm', '', 'Cálido y afectuoso', 'Warm and affectionate'), op('independent', '', 'Independiente y dinámico', 'Independent and dynamic'),
+        op('playful', '', 'Juguetón y divertido', 'Playful and fun'), op('calm', '', 'Tranquilo y estable', 'Calm and steady')] },
     { id: 'work', stage: 2, kind: 'single', pref: 'work', title: { es: '¿Cómo es tu horario de trabajo?', en: 'What is your work schedule like?' },
       opts: [op('office', 'fa-laptop', 'Horario de oficina', 'Office hours'), op('flexible', 'fa-clock', 'Horario flexible', 'Flexible hours'),
         op('night', 'fa-moon', 'Turnos de noche', 'Night shifts'), op('own', 'fa-briefcase', 'Tengo mi propio negocio', 'I run my own business')] },
@@ -411,7 +418,8 @@
     return n;
   };
   const tgUser = () => D.me?.profile?.telegram_username || tg?.initDataUnsafe?.user?.username || '';
-  const wzSteps = () => STEPS.filter(s => (W.only == null ? true : s.stage === W.only) && (s.kind !== 'legal' || W.creating));
+  const wantsWomenArt = () => W.a.looking_for === 'mujeres';
+  const wzSteps = () => STEPS.filter(s => (W.only == null ? true : s.stage === W.only) && (s.kind !== 'legal' || W.creating) && (!s.womenArt || wantsWomenArt()));
   const wzGet = (s) => s.field ? W.a[s.field] : W.a.prefs[s.pref];
   const wzSet = (s, v) => { if (s.field) W.a[s.field] = v; else if (v == null || (Array.isArray(v) && !v.length)) delete W.a.prefs[s.pref]; else W.a.prefs[s.pref] = v; };
   const wzEmpty = (s) => {
@@ -461,7 +469,7 @@
     const a = W.a;
     if (s.kind === 'single' || s.kind === 'multi') {
       const multi = s.kind === 'multi';
-      const wrap = el('div', { class: 'wz-opts' });
+      const wrap = el('div', { class: 'wz-opts' + (s.layout === 'grid' ? ' grid' : '') });
       const paint = () => {
         const cur = wzGet(s);
         wrap.querySelectorAll('button').forEach(b => {
@@ -481,7 +489,8 @@
           setTimeout(() => { if (W && W.tok === tok && W.view === 'steps') wzNext(s); }, 220);   // avanza solo, como en las referencias
         }
       } },
-      el('span', { class: 'wz-ico' }, el('i', { class: 'fa-solid ' + o.icon })), el('span', { class: 'wz-lab', text: lab(o) }),
+      o.icon ? el('span', { class: 'wz-ico' }, el('i', { class: 'fa-solid ' + o.icon })) : null,
+      el('span', { class: 'wz-lab', text: (s.id === 'first_move' && o.v === 'them' && wantsWomenArt()) ? (L() === 'en' ? 'She can' : 'Ella puede') : lab(o) }),
       multi ? el('span', { class: 'wz-mark' }, el('i', { class: 'fa-solid fa-check' })) : null)));
       paint(); return wrap;
     }
@@ -561,6 +570,7 @@
   function wzTitle(s) {
     const map = { name: ['name_t', 'name_s'], birth: ['birth_t', 'birth_s'], ages: ['ages_t', 'ages_s'], location: ['loc_t', 'loc_s'],
       about: ['about_t', 'about_s'], contact: ['contact_t', 'contact_s'], legal: ['legal_t', 'legal_s'] };
+    if (s.kind === 'poster') return { title: lab(s.title), sub: s.sub ? lab(s.sub) : '' };
     if (map[s.kind]) return { title: X(map[s.kind][0]), sub: X(map[s.kind][1]) };
     return { title: lab(s.title), sub: s.kind === 'multi' ? X('multi_sub') : (wzOptional(s) ? X('opt_sub') : '') };
   }
@@ -577,6 +587,11 @@
     const btn = el('button', { class: 'primary', type: 'button', onclick: () => wzNext(s) });
     const refresh = () => { const v = wzValid(s); btn.disabled = !v.ok; msg.textContent = v.msg || ''; msg.classList.toggle('ok', !!v.ok && !!v.msg); btn.textContent = wzLabel(s, steps); };
     const head = wzTitle(s);
+    const showArt = !!(s.art && wantsWomenArt());
+    const photo = showArt && !s.artSide ? el('img', { class: 'wz-photo', src: '/dating-art/' + s.art + '.jpg', alt: '', 'aria-hidden': 'true' }) : null;
+    const side = showArt && s.artSide ? el('img', { class: 'wz-side-art', src: '/dating-art/' + s.art + '.jpg', alt: '', 'aria-hidden': 'true' }) : null;
+    const answers = wzBody(s, refresh);
+    const answerBlock = side ? el('div', { class: 'wz-side' }, answers, side) : answers;
     setBody(...[
       el('div', { class: 'wz-top' },
         el('button', { class: 'back-btn', type: 'button', onclick: wzBack }, el('i', { class: 'fa-solid fa-arrow-left' }), el('span', { text: T('back') })),
@@ -588,7 +603,7 @@
       })),
       el('h2', { class: 'wz-title', text: head.title }),
       head.sub ? el('p', { class: 'wz-sub', text: head.sub }) : null,
-      wzBody(s, refresh), msg,
+      photo, answerBlock, msg,
       el('div', { class: 'wz-foot' }, btn)].filter(Boolean));
     refresh();
     window.scrollTo(0, 0);

@@ -272,6 +272,7 @@ PREF_SCHEMA = {
     "attention": ("multi", ("eyes", "hair", "smile", "style", "voice", "humor")),
     "distance": ("single", ("neighborhood", "city", "province", "any")),
     "first_move": ("single", ("me", "them", "either")),
+    "home_vibe": ("single", ("warm", "independent", "playful", "calm")),
     "work": ("single", ("office", "flexible", "night", "own")),
     "weekend": ("single", ("out", "sport", "home", "work")),
     "social": ("single", ("party", "small", "reserved", "mood")),
@@ -282,7 +283,7 @@ PREF_SCHEMA = {
     "dealbreakers": ("multi", ("smoke", "no_relationship", "far", "values", "none")),
 }
 # Campos de opción única cuya coincidencia suma puntos en el feed (clave -> peso).
-_MATCH_SINGLE_WEIGHTS = {"work": 1, "weekend": 1, "social": 1, "first_date": 1, "kids": 2, "ambition": 1}
+_MATCH_SINGLE_WEIGHTS = {"work": 1, "weekend": 1, "social": 1, "first_date": 1, "kids": 2, "ambition": 1, "home_vibe": 1}
 _MATCH_MULTI_WEIGHTS = {"intent": 3, "important": 1, "common": 1, "attention": 0}
 
 

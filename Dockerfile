@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 
 COPY backend/ backend/
 COPY index.html admin.html app.js chat.js dating.js ads.js style.css liggacuba-logo.jpg privacy.html terms.html rules.html image-guide.html ./
+COPY dating-art/ dating-art/
 
 RUN rm -rf backend/__pycache__ \
     && chown -R app:app /app
