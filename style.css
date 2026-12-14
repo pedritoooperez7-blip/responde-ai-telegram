@@ -367,7 +367,7 @@ body.ad-open { overflow: hidden; }
 
 /* pantalla de chat a pantalla completa dentro de dating */
 .ch-screen{display:flex;flex-direction:column;height:calc(100vh - 120px);min-height:420px;margin:0 -4px}
-.ch-header{display:flex;align-items:center;gap:10px;padding:8px 4px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.ch-header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);position:relative;top:auto;background:#fff;z-index:2}
 .ch-back{border:0;background:transparent;font-size:18px;color:var(--purple);padding:8px;cursor:pointer}
 .ch-hdr-info{flex:1;min-width:0}
 .ch-hdr-info strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -401,7 +401,7 @@ body.ad-open { overflow: hidden; }
 .ch-limit-wall p,.ch-limit-modal p{color:var(--muted);font-size:13px;margin:0 0 8px}
 
 /* Contenedor a pantalla completa del chat (montado por chat.js) */
-.ligga-chat-screen{display:flex;flex-direction:column;position:absolute;inset:0;background:var(--bg);z-index:20;padding:8px 12px 0}
+.ligga-chat-screen{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:0;bottom:auto;background:var(--bg);z-index:20;padding:0}
 .ligga-chat-screen.hidden{display:none !important}
 #datingScreen{position:relative}
 

@@ -395,6 +395,44 @@
     }
   }
 
+  function _chatTopInset() {
+    const webapp = (typeof tg !== 'undefined' && tg) || window.Telegram?.WebApp;
+    if (!webapp) return 0;
+    const sa = webapp.safeAreaInset || {};
+    const csa = webapp.contentSafeAreaInset || {};
+    let top = Math.max(Number(sa.top) || 0, Number(csa.top) || 0);
+    try {
+      const cs = getComputedStyle(document.documentElement);
+      for (const name of ['--tg-content-safe-area-inset-top', '--tg-safe-area-inset-top', '--tg-content-top']) {
+        const n = parseFloat(cs.getPropertyValue(name));
+        if (n > top) top = n;
+      }
+    } catch (_) {}
+    // iOS pinta Cerrar / título / ⋮ encima del WebView. Si el inset llega en 0,
+    // el header del chat (atrás, nombre y los 3 puntos) queda tapado.
+    if (top < 24) top = 72;
+    return Math.round(top);
+  }
+
+  function _applyChatFrame() {
+    const top = _chatTopInset();
+    document.documentElement.style.setProperty('--ch-top-inset', top + 'px');
+  }
+
+  function _bindChatFrame() {
+    if (S._frameBound) return;
+    S._frameBound = true;
+    const tick = () => { if (S.matchId) _applyChatFrame(); };
+    try {
+      const webapp = (typeof tg !== 'undefined' && tg) || window.Telegram?.WebApp;
+      webapp?.onEvent?.('viewportChanged', tick);
+      webapp?.onEvent?.('safeAreaChanged', tick);
+      webapp?.onEvent?.('contentSafeAreaChanged', tick);
+    } catch (_) {}
+    window.addEventListener('resize', tick);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', tick);
+  }
+
   function _showChatScreen() {
     // Ocultar el body de citas y mostrar la pantalla de chat
     const datingBody = document.getElementById('datingBody');
@@ -405,6 +443,12 @@
     chatScreen.classList.remove('hidden');
     // Ocultar nav
     document.querySelector('.bottom-nav')?.classList.add('hidden');
+    _bindChatFrame();
+    _applyChatFrame();
+    // Los insets de Telegram a veces llegan un momento después.
+    setTimeout(_applyChatFrame, 50);
+    setTimeout(_applyChatFrame, 350);
+    setTimeout(_applyChatFrame, 1000);
   }
 
   function _hideChatScreen() {
@@ -1060,22 +1104,25 @@
     // Colores y tokens reutilizados de style.css para coherencia visual
     style.textContent = `
 /* ── LiggaCuba Chat ── */
-.ligga-chat-screen {
-  position: fixed;
-  top: var(--vv-offset-top, 0px);
-  left: 0;
-  right: 0;
-  bottom: auto;
-  width: 100%;
-  height: var(--tg-keyboard-height, var(--vv-height, var(--tg-viewport-height, 100dvh)));
-  display: flex;
+#ligga-chat-screen.ligga-chat-screen {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  top: calc(var(--vv-offset-top, 0px) + var(--ch-top-inset, 0px)) !important;
+  width: 100% !important;
+  height: calc(var(--tg-keyboard-height, var(--vv-height, var(--tg-viewport-height, 100dvh))) - var(--ch-top-inset, 0px)) !important;
+  display: flex !important;
   flex-direction: column;
   background: var(--bg, #f6f4ff);
-  z-index: 50;
+  z-index: 80;
   overflow: hidden;
   max-width: 520px;
   margin: 0 auto;
+  padding: 0 !important;
+  box-sizing: border-box;
 }
+#ligga-chat-screen.ligga-chat-screen.hidden { display: none !important; }
 
 /* Menú de 3 puntos: bottom-sheet anclado abajo (montado en body para no recortarse) */
 .ch-menu-modal {
@@ -1103,15 +1150,31 @@
 }
 
 /* header */
-.ch-header {
+#ligga-chat-screen .ch-header {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: calc(10px + max(env(safe-area-inset-top, 0px), var(--tg-content-safe-area-inset-top, 0px), var(--tg-content-top, 0px))) 14px 10px;
-  background: var(--surface, #fff);
+  position: relative !important;
+  top: auto !important;
+  padding: 10px 12px !important;
+  background: #fff !important;
   border-bottom: 1px solid var(--line, #e9e5f5);
   flex-shrink: 0;
   box-shadow: 0 2px 10px rgba(57,39,130,.06);
+  z-index: 6;
+}
+#ligga-chat-screen .ch-hdr-photo,
+#ligga-chat-screen .ch-hdr-photo-empty {
+  width: 40px !important;
+  height: 40px !important;
+}
+#ligga-chat-screen .ch-menu-btn.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: #f0edff !important;
+  color: var(--purple, #4d35ff) !important;
+  box-shadow: none;
 }
 .ch-back {
   margin: 0;
