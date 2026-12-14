@@ -1229,7 +1229,7 @@ def css(): return FileResponse(os.path.join(ROOT,"style.css"),media_type="text/c
 @app.get("/liggacuba-logo.jpg")
 def logo(): return FileResponse(os.path.join(ROOT,"liggacuba-logo.jpg"),media_type="image/jpeg")
 
-_DATING_ART = {"deck.jpg", "dress.jpg", "couch.jpg"}
+_DATING_ART = {"deck.jpg", "dress.jpg", "couch.jpg", "smile.jpg", "cafe.jpg", "laptop.jpg", "outdoors.jpg", "night.jpg", "balcony.jpg", "phone.jpg"}
 
 @app.get("/dating-art/{name}")
 def dating_art(name: str):

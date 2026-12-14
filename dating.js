@@ -336,28 +336,28 @@
   // kind: single | multi | name | birth | ages | location | about | contact | legal
   // field = campo del perfil; pref = clave dentro de prefs (ver PREF_SCHEMA en dating.py)
   const STEPS = [
-    { id: 'gender', stage: 0, kind: 'single', field: 'gender', required: true, title: { es: '¿Cuál es tu género?', en: 'What is your gender?' },
+    { id: 'gender', stage: 0, kind: 'single', field: 'gender', required: true, art: 'smile', title: { es: '¿Cuál es tu género?', en: 'What is your gender?' },
       opts: [op('hombre', 'fa-mars', 'Hombre', 'Man'), op('mujer', 'fa-venus', 'Mujer', 'Woman'), op('otro', 'fa-genderless', 'Otro', 'Other')] },
-    { id: 'name', stage: 0, kind: 'name' },
-    { id: 'birth', stage: 0, kind: 'birth' },
-    { id: 'intent', stage: 0, kind: 'multi', pref: 'intent', title: { es: '¿Qué buscas ahora mismo?', en: 'What are you looking for right now?' },
+    { id: 'name', stage: 0, kind: 'name', art: 'phone' },
+    { id: 'birth', stage: 0, kind: 'birth', art: 'cafe' },
+    { id: 'intent', stage: 0, kind: 'multi', pref: 'intent', art: 'outdoors', title: { es: '¿Qué buscas ahora mismo?', en: 'What are you looking for right now?' },
       opts: [op('serious', 'fa-heart', 'Una relación seria', 'A serious relationship'), op('casual', 'fa-champagne-glasses', 'Salir y ver qué surge', 'Go out and see what happens'),
         op('online', 'fa-mobile-screen', 'Hablar online', 'Chat online'), op('unsure', 'fa-compass', 'Aún no lo sé', 'Not sure yet')] },
-    { id: 'important', stage: 0, kind: 'multi', pref: 'important', title: { es: '¿Qué es lo más importante para ti?', en: 'What matters most to you?' },
+    { id: 'important', stage: 0, kind: 'multi', pref: 'important', art: 'night', title: { es: '¿Qué es lo más importante para ti?', en: 'What matters most to you?' },
       opts: [op('travel', 'fa-plane', 'Alguien con quien viajar', 'Someone to travel with'), op('emotional', 'fa-heart', 'Conexión emocional', 'Emotional connection'),
         op('fun', 'fa-face-laugh', 'Diversión y espontaneidad', 'Fun and spontaneity'), op('family', 'fa-house', 'Formar una familia', 'Building a family'),
         op('goals', 'fa-bullseye', 'Una pareja que apoye mis metas', 'A partner who supports my goals')] },
 
-    { id: 'looking', stage: 1, kind: 'single', field: 'looking_for', required: true, title: { es: '¿A quién te interesa conocer?', en: 'Who do you want to meet?' },
+    { id: 'looking', stage: 1, kind: 'single', field: 'looking_for', required: true, art: 'balcony', title: { es: '¿A quién te interesa conocer?', en: 'Who do you want to meet?' },
       opts: [op('hombres', 'fa-mars', 'Hombres', 'Men'), op('mujeres', 'fa-venus', 'Mujeres', 'Women'), op('todos', 'fa-users', 'Todos', 'Everyone')] },
     { id: 'promise', stage: 1, kind: 'poster', womenArt: true, art: 'deck',
       title: { es: 'Te ayudaremos a encontrarla.', en: "We'll help you find her." },
       sub: { es: 'Con tu perfil, los matches y las selecciones diarias, tendrás lo necesario para conocer a la mujer adecuada.', en: 'With your profile, matches and daily picks, you will have what you need to meet the right woman.' } },
-    { id: 'ages', stage: 1, kind: 'ages' },
-    { id: 'attention', stage: 1, kind: 'multi', pref: 'attention', title: { es: '¿Qué es lo primero que te llama la atención?', en: 'What do you notice first?' },
+    { id: 'ages', stage: 1, kind: 'ages', art: 'smile' },
+    { id: 'attention', stage: 1, kind: 'multi', pref: 'attention', art: 'phone', title: { es: '¿Qué es lo primero que te llama la atención?', en: 'What do you notice first?' },
       opts: [op('eyes', 'fa-eye', 'Ojos', 'Eyes'), op('hair', 'fa-scissors', 'Pelo', 'Hair'), op('smile', 'fa-face-smile', 'Sonrisa', 'Smile'),
         op('style', 'fa-shirt', 'Estilo', 'Style'), op('voice', 'fa-microphone', 'Voz', 'Voice'), op('humor', 'fa-face-laugh', 'Sentido del humor', 'Sense of humor')] },
-    { id: 'distance', stage: 1, kind: 'single', pref: 'distance', title: { es: '¿A qué distancia debería vivir esa persona?', en: 'How far away should they live?' },
+    { id: 'distance', stage: 1, kind: 'single', pref: 'distance', art: 'outdoors', title: { es: '¿A qué distancia debería vivir esa persona?', en: 'How far away should they live?' },
       opts: [op('neighborhood', 'fa-location-dot', 'En mi barrio', 'In my neighborhood'), op('city', 'fa-city', 'En mi ciudad', 'In my city'),
         op('province', 'fa-map', 'En mi provincia', 'In my province'), op('any', 'fa-earth-americas', 'La distancia no importa', 'Distance does not matter')] },
     { id: 'first_move', stage: 1, kind: 'single', pref: 'first_move', art: 'dress', artSide: true, title: { es: '¿Quién debería dar el primer paso?', en: 'Who should make the first move?' },
@@ -367,39 +367,39 @@
       title: { es: '¿Qué ambiente te gustaría tener en casa con ella?', en: 'What kind of home atmosphere would you like with her?' },
       opts: [op('warm', '', 'Cálido y afectuoso', 'Warm and affectionate'), op('independent', '', 'Independiente y dinámico', 'Independent and dynamic'),
         op('playful', '', 'Juguetón y divertido', 'Playful and fun'), op('calm', '', 'Tranquilo y estable', 'Calm and steady')] },
-    { id: 'work', stage: 2, kind: 'single', pref: 'work', title: { es: '¿Cómo es tu horario de trabajo?', en: 'What is your work schedule like?' },
+    { id: 'work', stage: 2, kind: 'single', pref: 'work', art: 'laptop', title: { es: '¿Cómo es tu horario de trabajo?', en: 'What is your work schedule like?' },
       opts: [op('office', 'fa-laptop', 'Horario de oficina', 'Office hours'), op('flexible', 'fa-clock', 'Horario flexible', 'Flexible hours'),
         op('night', 'fa-moon', 'Turnos de noche', 'Night shifts'), op('own', 'fa-briefcase', 'Tengo mi propio negocio', 'I run my own business')] },
-    { id: 'weekend', stage: 2, kind: 'single', pref: 'weekend', title: { es: '¿Cómo sueles pasar el fin de semana?', en: 'How do you usually spend weekends?' },
+    { id: 'weekend', stage: 2, kind: 'single', pref: 'weekend', art: 'cafe', title: { es: '¿Cómo sueles pasar el fin de semana?', en: 'How do you usually spend weekends?' },
       opts: [op('out', 'fa-people-group', 'Saliendo y conociendo gente', 'Going out and meeting people'), op('sport', 'fa-person-running', 'Deporte y aire libre', 'Sports and outdoors'),
         op('home', 'fa-couch', 'En casa, recargando pilas', 'At home, recharging'), op('work', 'fa-book', 'Trabajando o estudiando', 'Working or studying')] },
-    { id: 'social', stage: 2, kind: 'single', pref: 'social', title: { es: '¿Cómo es tu energía social?', en: 'What is your social energy like?' },
+    { id: 'social', stage: 2, kind: 'single', pref: 'social', art: 'night', title: { es: '¿Cómo es tu energía social?', en: 'What is your social energy like?' },
       opts: [op('party', 'fa-champagne-glasses', 'Soy el alma de la fiesta', 'Life of the party'), op('small', 'fa-user-group', 'Me abro en grupos pequeños', 'I open up in small groups'),
         op('reserved', 'fa-user', 'Soy reservado/a hasta tener confianza', 'Reserved until I trust people'), op('mood', 'fa-gauge', 'Depende de mi humor', 'Depends on my mood')] },
-    { id: 'first_date', stage: 2, kind: 'single', pref: 'first_date', title: { es: '¿Cómo sería tu primera cita ideal?', en: 'What would your ideal first date be?' },
+    { id: 'first_date', stage: 2, kind: 'single', pref: 'first_date', art: 'balcony', title: { es: '¿Cómo sería tu primera cita ideal?', en: 'What would your ideal first date be?' },
       opts: [op('coffee', 'fa-mug-hot', 'Café y un paseo', 'Coffee and a walk'), op('dinner', 'fa-utensils', 'Cena y copas', 'Dinner and drinks'),
         op('active', 'fa-person-running', 'Algo activo', 'Something active'), op('undecided', 'fa-circle-question', 'Aún no lo he decidido', 'Not decided yet')] },
 
-    { id: 'kids', stage: 3, kind: 'single', pref: 'kids', title: { es: '¿Hijos en tus planes?', en: 'Are kids in your plans?' },
+    { id: 'kids', stage: 3, kind: 'single', pref: 'kids', art: 'phone', title: { es: '¿Hijos en tus planes?', en: 'Are kids in your plans?' },
       opts: [op('want', 'fa-baby', 'Quiero tener hijos', 'I want kids'), op('open', 'fa-seedling', 'Estoy abierto/a a la idea', 'Open to the idea'),
         op('have', 'fa-children', 'Ya tengo hijos', 'I already have kids'), op('no', 'fa-ban', 'Prefiero no tener hijos', 'I prefer not to have kids')] },
-    { id: 'ambition', stage: 3, kind: 'single', pref: 'ambition', title: { es: '¿Qué nivel de ambición buscas en tu pareja?', en: 'What level of ambition do you look for in a partner?' },
+    { id: 'ambition', stage: 3, kind: 'single', pref: 'ambition', art: 'laptop', title: { es: '¿Qué nivel de ambición buscas en tu pareja?', en: 'What level of ambition do you look for in a partner?' },
       opts: [op('career', 'fa-briefcase', 'Con foco en su carrera', 'Career-focused'), op('balanced', 'fa-scale-balanced', 'Equilibrio entre trabajo y vida', 'Work-life balance'),
         op('family', 'fa-house', 'La familia primero', 'Family first'), op('any', 'fa-shuffle', 'No importa', 'Does not matter')] },
-    { id: 'common', stage: 3, kind: 'multi', pref: 'common', title: { es: '¿Qué te gustaría tener en común?', en: 'What would you like to have in common?' },
+    { id: 'common', stage: 3, kind: 'multi', pref: 'common', art: 'outdoors', title: { es: '¿Qué te gustaría tener en común?', en: 'What would you like to have in common?' },
       opts: [op('traditional', 'fa-ring', 'Valores tradicionales', 'Traditional values'), op('home', 'fa-house', 'Hogar y comodidad', 'Home and comfort'),
         op('travel', 'fa-plane', 'Viajes y descubrimientos', 'Travel and discovery'), op('growth', 'fa-book', 'Desarrollo personal', 'Personal growth'),
         op('career', 'fa-briefcase', 'Carrera y ambición', 'Career and ambition'), op('sport', 'fa-dumbbell', 'Deporte y aire libre', 'Sports and outdoors'),
         op('cinema', 'fa-film', 'Cine y música', 'Movies and music'), op('nightlife', 'fa-champagne-glasses', 'Vida nocturna y diversión', 'Nightlife and fun')] },
-    { id: 'dealbreakers', stage: 3, kind: 'multi', pref: 'dealbreakers', title: { es: '¿Algo que no aceptarías?', en: 'Anything you would not accept?' },
+    { id: 'dealbreakers', stage: 3, kind: 'multi', pref: 'dealbreakers', art: 'smile', title: { es: '¿Algo que no aceptarías?', en: 'Anything you would not accept?' },
       opts: [op('smoke', 'fa-ban-smoking', 'Que fume', 'Smoking'), op('no_relationship', 'fa-heart-crack', 'Que no quiera una relación', 'Not wanting a relationship'),
         op('far', 'fa-location-dot', 'Que viva muy lejos', 'Living too far away'), op('values', 'fa-scale-balanced', 'Valores muy distintos', 'Very different values'),
         op('none', 'fa-xmark', 'Ninguna de estas', 'None of these')] },
 
-    { id: 'location', stage: 4, kind: 'location' },
-    { id: 'about', stage: 4, kind: 'about' },
-    { id: 'contact', stage: 4, kind: 'contact' },
-    { id: 'legal', stage: 4, kind: 'legal' },
+    { id: 'location', stage: 4, kind: 'location', art: 'balcony' },
+    { id: 'about', stage: 4, kind: 'about', art: 'cafe' },
+    { id: 'contact', stage: 4, kind: 'contact', art: 'deck' },
+    { id: 'legal', stage: 4, kind: 'legal', art: 'night' },
   ];
   const WZ_KEY = 'liggacuba_dating_draft_v1';
   let W = null;
@@ -587,7 +587,7 @@
     const btn = el('button', { class: 'primary', type: 'button', onclick: () => wzNext(s) });
     const refresh = () => { const v = wzValid(s); btn.disabled = !v.ok; msg.textContent = v.msg || ''; msg.classList.toggle('ok', !!v.ok && !!v.msg); btn.textContent = wzLabel(s, steps); };
     const head = wzTitle(s);
-    const showArt = !!(s.art && wantsWomenArt());
+    const showArt = !!s.art;
     const photo = showArt && !s.artSide ? el('img', { class: 'wz-photo', src: '/dating-art/' + s.art + '.jpg', alt: '', 'aria-hidden': 'true' }) : null;
     const side = showArt && s.artSide ? el('img', { class: 'wz-side-art', src: '/dating-art/' + s.art + '.jpg', alt: '', 'aria-hidden': 'true' }) : null;
     const answers = wzBody(s, refresh);
